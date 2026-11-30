@@ -62,6 +62,12 @@ public class OutboxPublisher {
             if (!confirm.isAck()) {
                 throw new IllegalStateException("Broker NACK: " + confirm.getReason());
             }
+            if (correlation.getReturned() != null) {
+                var returned = correlation.getReturned();
+                throw new IllegalStateException("Broker RETURNED unroutable message: replyCode="
+                        + returned.getReplyCode() + ", replyText=" + returned.getReplyText()
+                        + ", exchange=" + returned.getExchange() + ", routingKey=" + returned.getRoutingKey());
+            }
             outboxEventMapper.update(null, Wrappers.lambdaUpdate(OutboxEvent.class)
                     .eq(OutboxEvent::getId, event.getId())
                     .in(OutboxEvent::getStatus, "PENDING", "FAILED")
