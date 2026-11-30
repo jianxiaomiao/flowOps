@@ -12,6 +12,7 @@ import {
   Timer,
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
+import LandingShowcase from '@/components/LandingShowcase.vue'
 
 interface PreviewStage {
   key: 'OPEN' | 'PROCESSING' | 'PENDING_CONFIRMATION' | 'RESOLVED'
@@ -165,6 +166,7 @@ function setAiDecision(decision: 'adopted' | 'dismissed') {
         </RouterLink>
 
         <div class="landing-nav__links">
+          <a href="#showcase">实机演示</a>
           <a href="#workflow">工作流</a>
           <a href="#capabilities">核心能力</a>
           <a href="#reliability">可靠保障</a>
@@ -310,6 +312,8 @@ function setAiDecision(decision: 'adopted' | 'dismissed') {
           </div>
         </aside>
       </section>
+
+      <LandingShowcase />
 
       <section id="workflow" class="landing-section">
         <div class="landing-section__head">

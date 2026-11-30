@@ -2074,7 +2074,39 @@ a {
   }
 
   .landing-nav {
-    padding: var(--space-3) var(--space-4);
+    padding: 10px 14px;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .landing-nav .brand-lockup {
+    gap: 8px;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .landing-nav .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .landing-nav__actions {
+    gap: 4px;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .landing-nav__actions .el-button {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    height: auto;
+    white-space: nowrap;
+  }
+
+  .landing-nav__actions .el-button.is-text {
+    padding: 7px 8px;
   }
 
   .landing-nav__links,
